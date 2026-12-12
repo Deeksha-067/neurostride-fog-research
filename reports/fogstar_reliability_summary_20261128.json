@@ -1,0 +1,26 @@
+{
+  "status": "COMPLETED",
+  "sklearn": "1.5.1",
+  "protocol": "Outer 22-fold LOSO; inner 5-fold GroupKFold calibration/threshold selection",
+  "threshold": "F1-maximising threshold selected only from inner OOF predictions",
+  "calibration": "Logistic/Platt calibration fitted on inner OOF predictions",
+  "event_matching": "Alarm episodes matched to eligible FoG onset within forecast horizon",
+  "false_alarm_denominator": "Eligible candidate anchors at 1-second stride",
+  "abstention": "Confidence cutoffs 0.60, 0.70, 0.80",
+  "robustness": "Single-sensor feature dropout and 10% training-SD Gaussian noise",
+  "limitations": [
+    "Event metrics are limited to events represented in eligible candidate windows",
+    "Eligible monitoring hours exclude windows removed by the event guard and continuity rules",
+    "False alarm rate is per eligible monitoring hour, not total wall-clock recording hour",
+    "Sensor dropout and Gaussian noise are simulated feature-level perturbations",
+    "No external dataset validation or PPG modality",
+    "Nested calibration is cross-fitted; calibration transfer to the full outer model remains an approximation"
+  ],
+  "outputs": {
+    "fold": "C:\\Users\\deeks\\parkinsons-fog-research\\reports\\fogstar_reliability_fold_metrics_20261128.csv",
+    "pred": "C:\\Users\\deeks\\parkinsons-fog-research\\reports\\fogstar_reliability_predictions_20261128.csv",
+    "abstain": "C:\\Users\\deeks\\parkinsons-fog-research\\reports\\fogstar_abstention_metrics_20261128.csv",
+    "robust": "C:\\Users\\deeks\\parkinsons-fog-research\\reports\\fogstar_robustness_metrics_20261128.csv",
+    "ci": "C:\\Users\\deeks\\parkinsons-fog-research\\reports\\fogstar_subject_bootstrap_ci_20261128.csv"
+  }
+}

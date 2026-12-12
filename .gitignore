@@ -1,0 +1,4 @@
+data/raw/
+backups/
+__pycache__/
+*.pkl

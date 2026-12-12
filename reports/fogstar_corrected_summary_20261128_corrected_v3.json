@@ -1,0 +1,43 @@
+{
+  "status": "COMPLETED",
+  "sklearn": "1.5.1",
+  "protocol": "Outer 22-fold LOSO; inner subject GroupKFold; sampled negatives for fitting only; complete candidate streams for inner validation",
+  "observation_window_seconds": 3,
+  "stride_seconds": 1,
+  "horizons_seconds": [
+    1,
+    2,
+    3
+  ],
+  "models": [
+    "LOGISTIC_REGRESSION",
+    "HIST_GRADIENT_BOOSTING"
+  ],
+  "calibration": "Platt calibration on complete-prevalence inner OOF predictions; transfer to final outer model remains approximate",
+  "threshold": "F1-maximising threshold selected on complete-prevalence calibrated inner OOF predictions; highest threshold breaks ties",
+  "event_matching": "One-to-one matching within subject/session/task; only events represented by eligible candidate windows are counted",
+  "exposure": "Eligible candidate-anchor hours, not wall-clock monitoring hours",
+  "abstention": "Decision-boundary margin risk-coverage; margin is not epistemic uncertainty",
+  "robustness": "Feature-level sensor dropout and 10% training-SD feature noise; not raw-signal perturbation",
+  "bootstrap_replicates": 2000,
+  "limitations": [
+    "Only two tabular model families evaluated in this corrected run",
+    "No deep-learning models in this run",
+    "Event denominator restricted to events represented in eligible candidate streams",
+    "Eligible candidate-anchor hours are not wall-clock recording hours",
+    "Feature-level robustness is not physical sensor-level robustness",
+    "Calibration transfer from inner cross-fitted models to final outer models remains approximate",
+    "No independent Daphnet benchmark or cross-dataset validation in this run",
+    "No PPG/autonomic modality"
+  ],
+  "outputs": {
+    "fogstar_corrected_fold_metrics_20261128_corrected_v3.csv": "C:\\Users\\deeks\\parkinsons-fog-research\\reports\\fogstar_corrected_fold_metrics_20261128_corrected_v3.csv",
+    "fogstar_corrected_predictions_20261128_corrected_v3.csv": "C:\\Users\\deeks\\parkinsons-fog-research\\reports\\fogstar_corrected_predictions_20261128_corrected_v3.csv",
+    "fogstar_corrected_robustness_20261128_corrected_v3.csv": "C:\\Users\\deeks\\parkinsons-fog-research\\reports\\fogstar_corrected_robustness_20261128_corrected_v3.csv",
+    "fogstar_corrected_abstention_20261128_corrected_v3.csv": "C:\\Users\\deeks\\parkinsons-fog-research\\reports\\fogstar_corrected_abstention_20261128_corrected_v3.csv",
+    "fogstar_corrected_bootstrap_20261128_corrected_v3.csv": "C:\\Users\\deeks\\parkinsons-fog-research\\reports\\fogstar_corrected_bootstrap_20261128_corrected_v3.csv",
+    "fogstar_corrected_paired_bootstrap_20261128_corrected_v3.csv": "C:\\Users\\deeks\\parkinsons-fog-research\\reports\\fogstar_corrected_paired_bootstrap_20261128_corrected_v3.csv",
+    "fogstar_corrected_summary_20261128_corrected_v3.json": "C:\\Users\\deeks\\parkinsons-fog-research\\reports\\fogstar_corrected_summary_20261128_corrected_v3.json",
+    "fogstar_corrected_sha256_20261128_corrected_v3.txt": "C:\\Users\\deeks\\parkinsons-fog-research\\reports\\fogstar_corrected_sha256_20261128_corrected_v3.txt"
+  }
+}

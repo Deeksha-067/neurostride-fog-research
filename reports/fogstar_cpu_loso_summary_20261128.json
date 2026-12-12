@@ -1,0 +1,118 @@
+{
+  "status": "COMPLETED",
+  "python": "3.11.9",
+  "sklearn": "1.5.1",
+  "models": [
+    "LOGISTIC_REGRESSION",
+    "HIST_GRADIENT_BOOSTING"
+  ],
+  "horizons": [
+    1,
+    2,
+    3
+  ],
+  "validation": "22-fold subject-independent LOSO",
+  "features": "24 IMU channels x mean/std/RMS/range/median absolute difference/missing fraction",
+  "threshold": 0.5,
+  "threshold_selection": "No tuning; fixed threshold",
+  "test_subjects_used_for_fitting": false,
+  "limitations": [
+    "Overlapping 1-second-stride windows are correlated",
+    "Window-level metrics are not event-level clinical performance",
+    "No nested threshold optimisation or external validation",
+    "No PPG modality in FoG-STAR",
+    "No event-level false alarms/hour computed in this baseline"
+  ],
+  "results": [
+    {
+      "horizon_s": 1,
+      "model": "LOGISTIC_REGRESSION",
+      "test_windows": 3632,
+      "positive_windows": 89,
+      "negative_windows": 3543,
+      "AUPRC": 0.056666007419427726,
+      "AUROC": 0.6745727451185595,
+      "precision_at_0.5": 0.04609218436873747,
+      "recall_at_0.5": 0.5168539325842697,
+      "F1_at_0.5": 0.08463661453541858,
+      "Brier": 0.2067925783289348,
+      "ECE_10bin": 0.2683135728121948,
+      "subjects_tested": 22
+    },
+    {
+      "horizon_s": 1,
+      "model": "HIST_GRADIENT_BOOSTING",
+      "test_windows": 3632,
+      "positive_windows": 89,
+      "negative_windows": 3543,
+      "AUPRC": 0.08239417220844646,
+      "AUROC": 0.7077288021641026,
+      "precision_at_0.5": 0.1016949152542373,
+      "recall_at_0.5": 0.2696629213483146,
+      "F1_at_0.5": 0.1476923076923077,
+      "Brier": 0.05960776723831468,
+      "ECE_10bin": 0.09470782320376141,
+      "subjects_tested": 22
+    },
+    {
+      "horizon_s": 2,
+      "model": "LOGISTIC_REGRESSION",
+      "test_windows": 3632,
+      "positive_windows": 177,
+      "negative_windows": 3455,
+      "AUPRC": 0.1337121484091094,
+      "AUROC": 0.7429239536575994,
+      "precision_at_0.5": 0.10969116080937168,
+      "recall_at_0.5": 0.5819209039548022,
+      "F1_at_0.5": 0.18458781362007168,
+      "Brier": 0.1983097493310076,
+      "ECE_10bin": 0.2423043018307704,
+      "subjects_tested": 22
+    },
+    {
+      "horizon_s": 2,
+      "model": "HIST_GRADIENT_BOOSTING",
+      "test_windows": 3632,
+      "positive_windows": 177,
+      "negative_windows": 3455,
+      "AUPRC": 0.13409535438020465,
+      "AUROC": 0.7162680795048525,
+      "precision_at_0.5": 0.17391304347826086,
+      "recall_at_0.5": 0.15819209039548024,
+      "F1_at_0.5": 0.16568047337278108,
+      "Brier": 0.061271903679947094,
+      "ECE_10bin": 0.05497060478760865,
+      "subjects_tested": 22
+    },
+    {
+      "horizon_s": 3,
+      "model": "LOGISTIC_REGRESSION",
+      "test_windows": 3632,
+      "positive_windows": 264,
+      "negative_windows": 3368,
+      "AUPRC": 0.1714110202170368,
+      "AUROC": 0.708134267256892,
+      "precision_at_0.5": 0.16,
+      "recall_at_0.5": 0.5454545454545454,
+      "F1_at_0.5": 0.24742268041237114,
+      "Brier": 0.18458568581451348,
+      "ECE_10bin": 0.2179264342362227,
+      "subjects_tested": 22
+    },
+    {
+      "horizon_s": 3,
+      "model": "HIST_GRADIENT_BOOSTING",
+      "test_windows": 3632,
+      "positive_windows": 264,
+      "negative_windows": 3368,
+      "AUPRC": 0.1542434558975384,
+      "AUROC": 0.6997982347225222,
+      "precision_at_0.5": 0.18617021276595744,
+      "recall_at_0.5": 0.13257575757575757,
+      "F1_at_0.5": 0.15486725663716813,
+      "Brier": 0.07931597196789594,
+      "ECE_10bin": 0.059197794363732216,
+      "subjects_tested": 22
+    }
+  ]
+}

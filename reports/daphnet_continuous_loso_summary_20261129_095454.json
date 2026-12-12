@@ -1,0 +1,231 @@
+{
+  "dataset": "Daphnet",
+  "raw_data_read_only": true,
+  "recordings": [
+    {
+      "recording": "S01R01",
+      "subject": "S01",
+      "samples": 151987,
+      "median_interval_ms": 16.0,
+      "annotation_0": 59185,
+      "annotation_1": 87655,
+      "annotation_2": 5147
+    },
+    {
+      "recording": "S01R02",
+      "subject": "S01",
+      "samples": 52095,
+      "median_interval_ms": 16.0,
+      "annotation_0": 23294,
+      "annotation_1": 27254,
+      "annotation_2": 1547
+    },
+    {
+      "recording": "S02R01",
+      "subject": "S02",
+      "samples": 72561,
+      "median_interval_ms": 16.0,
+      "annotation_0": 46960,
+      "annotation_1": 22064,
+      "annotation_2": 3537
+    },
+    {
+      "recording": "S02R02",
+      "subject": "S02",
+      "samples": 89645,
+      "median_interval_ms": 16.0,
+      "annotation_0": 24684,
+      "annotation_1": 56889,
+      "annotation_2": 8072
+    },
+    {
+      "recording": "S03R01",
+      "subject": "S03",
+      "samples": 144190,
+      "median_interval_ms": 16.0,
+      "annotation_0": 53308,
+      "annotation_1": 74848,
+      "annotation_2": 16034
+    },
+    {
+      "recording": "S03R02",
+      "subject": "S03",
+      "samples": 38774,
+      "median_interval_ms": 16.0,
+      "annotation_0": 22133,
+      "annotation_1": 14335,
+      "annotation_2": 2306
+    },
+    {
+      "recording": "S03R03",
+      "subject": "S03",
+      "samples": 70269,
+      "median_interval_ms": 16.0,
+      "annotation_0": 49148,
+      "annotation_1": 21121,
+      "annotation_2": 0
+    },
+    {
+      "recording": "S04R01",
+      "subject": "S04",
+      "samples": 195737,
+      "median_interval_ms": 16.0,
+      "annotation_0": 63255,
+      "annotation_1": 132482,
+      "annotation_2": 0
+    },
+    {
+      "recording": "S05R01",
+      "subject": "S05",
+      "samples": 109886,
+      "median_interval_ms": 16.0,
+      "annotation_0": 42042,
+      "annotation_1": 50491,
+      "annotation_2": 17353
+    },
+    {
+      "recording": "S05R02",
+      "subject": "S05",
+      "samples": 100746,
+      "median_interval_ms": 16.0,
+      "annotation_0": 34824,
+      "annotation_1": 52905,
+      "annotation_2": 13017
+    },
+    {
+      "recording": "S06R01",
+      "subject": "S06",
+      "samples": 175707,
+      "median_interval_ms": 16.0,
+      "annotation_0": 68184,
+      "annotation_1": 99110,
+      "annotation_2": 8413
+    },
+    {
+      "recording": "S06R02",
+      "subject": "S06",
+      "samples": 44227,
+      "median_interval_ms": 16.0,
+      "annotation_0": 24385,
+      "annotation_1": 19842,
+      "annotation_2": 0
+    },
+    {
+      "recording": "S07R01",
+      "subject": "S07",
+      "samples": 119525,
+      "median_interval_ms": 16.0,
+      "annotation_0": 45284,
+      "annotation_1": 70365,
+      "annotation_2": 3876
+    },
+    {
+      "recording": "S07R02",
+      "subject": "S07",
+      "samples": 50335,
+      "median_interval_ms": 16.0,
+      "annotation_0": 21534,
+      "annotation_1": 27464,
+      "annotation_2": 1337
+    },
+    {
+      "recording": "S08R01",
+      "subject": "S08",
+      "samples": 136589,
+      "median_interval_ms": 16.0,
+      "annotation_0": 87305,
+      "annotation_1": 36425,
+      "annotation_2": 12859
+    },
+    {
+      "recording": "S09R01",
+      "subject": "S09",
+      "samples": 172311,
+      "median_interval_ms": 16.0,
+      "annotation_0": 60946,
+      "annotation_1": 94078,
+      "annotation_2": 17287
+    },
+    {
+      "recording": "S10R01",
+      "subject": "S10",
+      "samples": 193303,
+      "median_interval_ms": 16.0,
+      "annotation_0": 50581,
+      "annotation_1": 142722,
+      "annotation_2": 0
+    }
+  ],
+  "protocol": {
+    "observation_seconds": 3,
+    "stride_seconds": 1,
+    "horizons_seconds": [
+      1,
+      2,
+      3
+    ],
+    "post_event_guard_seconds": 3,
+    "observation_annotation": "all samples must be label 1",
+    "future_positive": "any label 2 in the future horizon",
+    "future_negative": "all future samples label 1",
+    "annotation_0": "excluded; never treated as negative",
+    "temporal_gap_tolerance": "1.5 times recording median sample interval",
+    "split": "subject-level LOSO; all recordings of each subject held together",
+    "training_negative_cap": "maximum 3:1 relative to positives, stratified by recording",
+    "test_stream": "complete; no negative downsampling"
+  },
+  "rejection_counts": {
+    "observation_annotation": 12151,
+    "H3_outside_experiment": 102,
+    "H2_outside_experiment": 68,
+    "H1_outside_experiment": 34,
+    "post_event_guard": 2413
+  },
+  "horizons": [
+    {
+      "horizon_s": 1,
+      "candidates": 15274,
+      "positive": 197,
+      "negative": 15077,
+      "subjects": 10,
+      "folds": 10,
+      "test_rows_all_folds": 15274,
+      "train_positive_rows_all_folds": 1773,
+      "train_negative_rows_all_folds": 5319,
+      "test_stream_complete": true,
+      "test_negative_sampling": false,
+      "candidate_sha256": "a4188db4a71c28fe8dbc133b95218d633cf282c47d90c18e77a69eefea87c188",
+      "manifest_sha256": "50a75b84446ad74d5d120f3d2dd1eaba7e6a4f2ebf216b45d07c34dcf8fd3290"
+    },
+    {
+      "horizon_s": 2,
+      "candidates": 15240,
+      "positive": 378,
+      "negative": 14862,
+      "subjects": 10,
+      "folds": 10,
+      "test_rows_all_folds": 15240,
+      "train_positive_rows_all_folds": 3402,
+      "train_negative_rows_all_folds": 10206,
+      "test_stream_complete": true,
+      "test_negative_sampling": false,
+      "candidate_sha256": "8711a1c79318d2a5d108c7e9b2e3e436b308efd6d5509b471d4c6ccfe67e5dc8",
+      "manifest_sha256": "fd015bf1f18fea841bcfdb63ab7a834c611e5921deee32ef013d346f95ee07f3"
+    },
+    {
+      "horizon_s": 3,
+      "candidates": 15206,
+      "positive": 550,
+      "negative": 14656,
+      "subjects": 10,
+      "folds": 10,
+      "test_rows_all_folds": 15206,
+      "train_positive_rows_all_folds": 4950,
+      "train_negative_rows_all_folds": 14850,
+      "test_stream_complete": true,
+      "test_negative_sampling": false,
+      "candidate_sha256": "b028ec9827fe5a528c070ab969b18d67f22b3ebb5d05f04964e82dbd0326bcad",
+      "manifest_sha256": "1199e5f455be49a9cf4a4e9a7a30c88351b483ab0d348c9c5dc7f4a1506bf423"
+    }
+  ]
+}

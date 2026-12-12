@@ -1,0 +1,32 @@
+{
+  "seed": 20261212,
+  "caps": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "merge_gap_s": 1.5,
+  "grid": 300,
+  "args": {
+    "horizons": [
+      2
+    ],
+    "models": [
+      "LR"
+    ],
+    "max_folds": 2
+  },
+  "sklearn": "1.5.1",
+  "script": "run_fogstar_v4_fa_capped_20261212.py",
+  "script_sha256": "075f8d0c31d27a483d9d1b781d2f0e0c19335a9d840643e62b729156fea0c289",
+  "inputs": {
+    "sensor_data.csv": "888875133fef386affddd0a5864f122d527d8d7bc588a69905cc0871bef53477",
+    "fogstar_h1s_continuous_candidates_20261128.csv": "ccac464a86a243a5df9d77b5f568c71b86222d56c924bbf08de3ad983faa73fe",
+    "fogstar_h1s_loso_manifest_20261128.csv": "c49451cdd25874e8efd986d3c0b463e75f1c8da451ccf474111def924bee5ffe",
+    "fogstar_h2s_continuous_candidates_20261128.csv": "1798a511e2f7a378dd91606b03fbb8458da38bf55eb34400e25623e0c5ac6c05",
+    "fogstar_h2s_loso_manifest_20261128.csv": "37d457d9a37acff5fc89153b703cea253fe70ff8b61ddab0b17ec9264f8ef2b4",
+    "fogstar_h3s_continuous_candidates_20261128.csv": "b6e38341bb475a5c8d433b315b5a6f31f14c57ff485313ecc715d00874f458b8",
+    "fogstar_h3s_loso_manifest_20261128.csv": "ef11620fb2c2a69101f39ae8b5298d16febc536f07deabdd4b990e1d9f953c88"
+  },
+  "notes": "Exposure reported as anchor-hours and wall-clock hours; thresholds from inner OOF only."
+}
