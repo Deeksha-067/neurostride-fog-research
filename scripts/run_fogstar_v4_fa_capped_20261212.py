@@ -135,7 +135,7 @@ class EventIndex:
         return det, fa, alarms
 
 
-def choose_thresholds(oof_df, horizon):
+def choose_thresholds(oof_df, horizon, wall_hours):
     """Pick thresholds from inner OOF only. Returns {policy: threshold}."""
     ix = EventIndex(oof_df, horizon)
     p = oof_df.probability.to_numpy()
@@ -148,13 +148,17 @@ def choose_thresholds(oof_df, horizon):
         pred = p >= thr
         tp = int((pred & (y == 1)).sum()); fp = int((pred & (y == 0)).sum()); fn = int(((~pred) & (y == 1)).sum())
         f1 = 2 * tp / (2 * tp + fp + fn) if (2 * tp + fp + fn) else 0.0
-        rows.append((thr, det, fa / ix.hours, f1))
+        rows.append((thr, det, fa / ix.hours, f1, fa / wall_hours))
     out = {}
     for cap in CAPS:
         feas = [r for r in rows if r[2] <= cap]
         # max sensitivity; tie -> lower threshold (more alarms within cap)
         best = max(feas, key=lambda r: (r[1], -r[0])) if feas else max(rows, key=lambda r: r[0])
         out[f"FA{cap}"] = float(best[0])
+        # secondary: cap on false alarms per WALL-CLOCK hour of the inner subjects
+        feas_w = [r for r in rows if r[4] <= cap]
+        bw = max(feas_w, key=lambda r: (r[1], -r[0])) if feas_w else max(rows, key=lambda r: r[0])
+        out[f"WALL_FA{cap}"] = float(bw[0])
     out["F1MAX"] = float(max(rows, key=lambda r: (r[3], r[0]))[0])
     return out
 
@@ -207,7 +211,7 @@ def main():
                 oof = pd.concat(parts, ignore_index=True)
                 cal = LogisticRegression(C=1.0, max_iter=1000).fit(logit(oof.raw), oof.label.astype(int))
                 oof["probability"] = cal.predict_proba(logit(oof.raw))[:, 1]
-                thr = choose_thresholds(oof, h)
+                thr = choose_thresholds(oof, h, float(sum(wc.get(int(k), 0) for k in oof.subjectID.unique())))
 
                 final = make_model(mname).fit(X.loc[tr.key], tr.label.astype(int))
                 t = te[["key", "subjectID", "sessionID", "taskID", "label",
