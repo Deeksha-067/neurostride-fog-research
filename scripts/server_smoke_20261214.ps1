@@ -1,0 +1,2 @@
+# Unpack the uploaded files on the GPU server and run the short test. ssh asks for the password.
+ssh gpuuser13@192.168.192.9 'mkdir -p ~/fog_convnext/kaggle && mv ~/fog_train.zip ~/convnext_targets_20261214.npz ~/pretrain_convnext_20261214.py ~/fog_convnext/ && cd ~/fog_convnext && ~/parkinsons-fog-venvs/fog/bin/python -m zipfile -e fog_train.zip kaggle && ~/parkinsons-fog-venvs/fog/bin/python pretrain_convnext_20261214.py train --targets convnext_targets_20261214.npz --kaggle kaggle --out run_smoke --smoke'

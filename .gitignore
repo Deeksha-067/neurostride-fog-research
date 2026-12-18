@@ -2,3 +2,24 @@ data/raw/
 backups/
 __pycache__/
 *.pkl
+
+# large regenerable training bundle (derived from raw data)
+*.npz
+
+# never publish: raw/third-party data, Kaggle-derived weights, server copies
+data/
+server_frozen/
+outputs/**/*.pt
+outputs/**/*.npz
+# personal / unrelated files kept in this folder
+ETH_*
+applications/
+build_eth.py
+build_variants.py
+make_pdf.py
+genuine_opportunities.md
+master_opportunities_scored.md
+opportunities_you_sent.md
+opportunity_database.md
+opportunity_tracker.md
+outputs/**/parts/
