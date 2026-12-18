@@ -40,3 +40,6 @@ Kaggle confirmation test skipped by the user (it needed the subject-list files, 
 
 ## Update 2026-12-18 (literature review)
 Quick web literature review done (`reports/literature_review_20261218.md`, protocol `reports/literature_review_protocol_20261218.md`). Read (first ~40k characters verbatim): Pardoel 2019, Elbatanouny 2024, Gregorčič 2025, Sukmana 2026 preprint. medRxiv "Freezing Prediction Horizon" blocked (403). In what was read, no prediction study reported false alarms per hour, movement-controlled scores, abstention or a 10-30 s risk target; this is NOT enough for a novelty claim. Paper section 2 updated. Next: systematic search with screening log and full reads.
+
+## Update 2026-12-18 (figures, demo, search, Introduction)
+Figures in `paper/figures`, replay in `demo/`, Europe PMC search (`reports/literature_search_20261218.md`), Introduction and Related work written. A 2026 preprint already reports event-level false alarms on both datasets. Still open: systematic review, full-text reads, Kaggle test, ethics statements.

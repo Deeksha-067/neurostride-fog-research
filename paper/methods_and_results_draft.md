@@ -11,15 +11,25 @@
 
 **Conclusion.** With these data and sensors, event-level anticipation of FoG at 1-3 s was not demonstrated at usable false-alarm rates; strict event-level controls changed the conclusion that window-level metrics would suggest. A longer-horizon risk target is a candidate for testing in larger datasets.
 
-## 1. Introduction `[TODO]`
-Outline: (1) freezing of gait, its burden and the case for anticipatory cueing; (2) the gap between window-level accuracy and event-level usability; (3) objectives and the two datasets; (4) what is and is not claimed. Write only after the literature review; cite only papers that have been read in full.
+## 1. Introduction
+Freezing of gait (FoG) is a common and disabling motor symptom of Parkinson's disease, affecting more than half of patients in advanced stages (Borzì et al., 2021). A person who intends to walk is briefly unable to move forward. External cues can help, and predicting an episode before it begins could allow a cue to be delivered early enough to prevent it (abstract of doi:10.3390/s19183898).
 
-## 2. Related work (preliminary, not a systematic review)
-Bächlin et al. (2010, *IEEE Trans. Inf. Technol. Biomed.* 14(2):436-446) detected FoG online from on-body accelerometers in ten patients (sensitivity 73.1%, specificity 81.6%). Reches et al. (2020, *Sensors* 20:4474) reported 84.1% window-level sensitivity and 83.4% specificity for *detection* under leave-one-patient-out validation. Borzì et al. (2021, *Sensors* 21:614) reported pre-FoG classification against ordinary gait with leave-one-subject-out validation in 11 patients (sensitivity about 84-86%, specificity about 86%) `[VERIFY: page was read only in part and its body text and abstract differ]`; its negative class was gait only and no false alarms per hour were reported. Lin et al. (2026, *Sensors* 26:1352) and Salomon et al. (2026, *Eur. J. Neurosci.* 63:e70424) evaluated detection (window-level), the latter externally on 12 new participants with a lower-back sensor `[VERIFY both: read only in part]`. The figures from these studies describe detection or a different negative class and are not comparable with the event-level anticipation task here.
+Wearable inertial and pressure sensors with machine learning have been studied mainly for *detecting* freezing that is already under way. In a 2019 review of 74 studies, 68 addressed detection only, 7 prediction only and one both (Pardoel et al., 2019). Reviews since then describe prediction as relying on changes in gait seconds before onset, note that performance reporting is not standardised, and point to weaker results in naturalistic settings (Elbatanouny et al., 2024; Gregorčič and Georgiev, 2025).
 
-**Quick web review, 2026-12-18 (`reports/literature_review_20261218.md`; single reviewer, about eight queries, not systematic).** Reviews describe a small prediction literature (7 of 74 articles in Pardoel et al., 2019, *Sensors* 19:5141) with pre-FoG durations of seconds, mostly 1-5 s (Elbatanouny et al., 2024, *Sensors* 24:3959), and mixed window-level and event-level evaluation with sensitivity and specificity dominating (Pardoel et al., 2019). Gregorčič and Georgiev (2025, *Sensors* 25:5101), reviewing 43 detection studies, note that performance reporting was not standardised and that naturalistic studies performed less consistently. A 2026 preprint (Sukmana et al., arXiv:2603.03651, not peer reviewed as far as seen) predicted FoG on 8 of the 10 Daphnet participants with reinforcement learning and reported mean horizons of about 5 s (up to 8.7 s for one participant); it reported no false alarms per hour and did not discuss leakage or movement. In the parts read, none of these sources reported false alarms per hour for prediction, controlled scores for movement intensity, used abstention, or studied a 10-30 s risk period; this was not found in a limited search and is not evidence that none exists. Several statements above rest on the first part of each page only (the rest was machine-summarised).
+A usable warning system depends on more than window-level sensitivity and specificity. It depends on how many episodes are warned of, how often it raises a false alarm, whether it works for a person it was not trained on, and whether its score reflects a specific pre-freezing change rather than simply how much the person is moving. High false-alarm counts are already recognised as the main limitation of FoG recognition (doi:10.1177/1877718x241302766), and at least one recent preprint reports event-level false-alarm rates on the two datasets used here (doi:10.21203/rs.3.rs-10686792/v1).
 
-`[TODO: systematic database search with a screening log; read in full the candidate prediction papers, including those blocked or seen only in snippets (medRxiv "Freezing Prediction Horizon", Borzì 2021, Salomon 2026, Lin 2026); make no novelty claim until then.]`
+This study evaluates subject-independent anticipation of FoG onset on two public datasets, analysed separately, with (1) event-level scoring under false-alarm limits, (2) a comparison with chance alarms, (3) a movement-matched control, and (4) a check of which windows abstention discards. It then tests, with comparisons fixed in advance, whether richer features, longer history, deep models with pretraining, sensor-quality gating or a longer 10-30 s risk target improve matters. It does not propose a deployable predictor and claims no clinical effectiveness.
+
+## 2. Related work
+**Search.** A logged query of Europe PMC (18 December 2026; `scripts/literature_search.py`, records in `reports/literature_search_records.csv`) returned 119 unique records for FoG with wearable sensors and prediction, false-alarm/event-level or uncertainty terms. One reviewer screened titles and read selected abstracts; this complements a web search and the partial reading of four papers. It is not a systematic review (one database, no independent screening, no full-text assessment).
+
+**Detection.** Bächlin et al. (2010, *IEEE Trans. Inf. Technol. Biomed.* 14(2):436-446) detected FoG online in ten patients (sensitivity 73.1%, specificity 81.6%). Reches et al. (2020, *Sensors* 20:4474) reported 84.1% window-level sensitivity and 83.4% specificity under leave-one-patient-out validation. A study with 22 patients and ankle, back and wrist sensors reported 88-95% of episodes detected on independent data, with false alarms the main limitation and turning the hardest condition (doi:10.1177/1877718x241302766).
+
+**Prediction (abstracts).** Reported approaches include pre-FoG classification against gait (Borzì et al., 2021: 11 patients, leave-one-subject-out, sensitivity 84-86%, specificity about 86%; doi:10.3390/s21020614), gait-phase features with leave-one-patient-out validation (predictor sensitivity 81.6%, specificity 70.3%; doi:10.3389/fneur.2021.720516), plantar-pressure networks (doi:10.1186/s12984-021-00958-5), lower-back impaired-gait features (patient-independent accuracy 77.9%; doi:10.1109/tnsre.2020.2969649), prediction at least 2 s before onset with knowledge distillation (doi:10.1109/jbhi.2024.3522664), and a plantar-pressure preprint reporting a practical boundary of about 6-7 s (doi:10.64898/2026.06.30.26356907). A reinforcement-learning preprint on Daphnet reports mean horizons of about 5 s without false-alarm rates (arXiv:2603.03651). One refinement study reports high false-positive rates for its predictor (doi:10.3390/s25010124). These use different targets, negative classes and validation, so their figures are not comparable with ours.
+
+**Closest to this work.** A 2026 preprint on a quantum-inspired feature representation (doi:10.21203/rs.3.rs-10686792/v1; abstract only) evaluates Daphnet and FoG-STAR under participant-separated validation and adds an event-level audit reporting 4.06 false alarms per minute on Daphnet and 27.69 on FoG-STAR. Event-level false-alarm reporting on these datasets is therefore not new to this study. In the abstracts read we did not see movement-matched controls, an audit of abstained windows, or a confirmation test of a 10-30 s risk target; absence in this limited search is not evidence that none exists.
+
+`[TODO before submission: second database, full-text reading of the prediction papers cited from abstracts, author names for DOI-only citations, independent screening.]`
 
 ## 3. Methods
 
@@ -127,6 +137,9 @@ Values are means over participants with events.
 
 Threshold resolution did not explain the Daphnet misses: the exact search reproduced all 90 frozen LR thresholds, found a few extra events on inner data (4 at H = 2 s and 3 at H = 3 s, cap 2 per hour, summed over folds) but none on held-out participants, and even thresholds chosen using the test labels (an upper bound, not a result) detected at most 5 of 197 events at 1 false alarm per hour. `Source: reports/daphnet_lr_threshold_grid_diagnostic_v2_results_20261212.md, daphnet_missed_events_20261212.md`
 
+![Freezes warned of against false alarms per hour](figures/fig2_events.png)
+*Figure 2. Existing models; thresholds swept on test data, for comparison only.*
+
 ### 4.3 Comparison with chance
 At the 1 per hour target, no Daphnet cell survived correction for 21 tests (smallest p = 0.027), and no FoG-STAR cell differed from chance. At the FoG-STAR F1-maximising threshold, all 9 cells exceeded the shifted-alarm distribution nominally and 7 survived Bonferroni correction over 18 tests (for example HGB at H = 1 s: 31 detections against 11.5 expected, p = 0.0002). These cells operate at false-alarm rates far too high for use.
 
@@ -156,10 +169,16 @@ Matched intervals lay above 50% at all horizons for the Daphnet 1D-CNN and CNN-L
 
 `Source: reports/richer_features_20261214.md, pretrain_convnext_20261214.md, long_history_context_20261214.md, movement_conditioned_alarms_20261214.md, fogstar_quality_gate_robustness_20261214.md`
 
+![Attempted improvements](figures/fig1_attempts.png)
+*Figure 1. Per-participant average precision of each attempt against the existing models.*
+
 ### 4.6 Calibration and abstention
 Overall expected calibration error was small (below 0.02), but this is dominated by the very common negative windows: the Brier score barely improved on predicting the prevalence for everyone (Daphnet, H = 1 s: 0.0126 against 0.0127), and windows before FoG received a mean probability of only 0.02-0.10. Per-participant calibration error reached 0.26.
 
 Abstention lowered the Brier score largely by discarding the windows that mattered. At 80% coverage, confidence-based withholding kept 37-44% (Daphnet) and 56-63% (FoG-STAR) of pre-FoG windows; random withholding keeps 80%. Model disagreement kept more (52-73%) but still fewer than random. A lower selective error therefore did not mean a safer predictor.
+
+![Windows kept under abstention](figures/fig4_abstention.png)
+*Figure 4. Share of pre-freeze windows kept at 80% coverage.*
 
 ### 4.7 Task identity and transfer
 Task identity did not explain FoG-STAR ranking: AUROC was 0.71-0.74 overall and 0.71-0.74 within tasks; a task-only baseline did not rank windows above chance (0.38-0.41; values below 0.5 are a known leave-one-out effect). Within-task AUROC at H = 2 s ranged from 0.54 (task 6, counting) to 0.84 (task 1).
@@ -190,6 +209,9 @@ With 8 Daphnet participants the smallest possible exact p is 0.0078, so the corr
 
 `Source: reports/risk_score_20261215.md, risk_score_checks_20261218.md`
 
+![Risk-period target](figures/fig3_risk.png)
+*Figure 3. Model against a movement-only baseline; not confirmed.*
+
 ## 5. Discussion `[draft]`
 Under capped event-level evaluation, anticipation of FoG onset 1-3 s ahead was not demonstrated in either dataset, although window-level scores exceeded prevalence in both. Part of the pre-event score rise was movement intensity, and six attempts to improve prediction by richer features, longer history, context, deep models with pretraining, alarm normalisation and sensor gating did not raise per-participant AUPRC above the existing models. The consistency of these failures, with different model families, suggests that the 3 s window of these sensors carries little onset-specific information at the horizons tested, though this is not proven: the datasets are small, events are few, and neither dataset covers the conditions where cueing would be used.
 
@@ -213,7 +235,7 @@ Daphnet and FoG-STAR are public (CC BY 4.0). The Kaggle data is subject to the c
 ## 8. To do before submission
 1. Verify ethics statements and the FoG-STAR article text (the publisher page needs a login); verify the partly read papers listed in section 2.
 2. Record server software versions (Python, PyTorch 2.11.0+cu128 `[VERIFY]`, scikit-learn, XGBoost) and hardware (NVIDIA L40 `[VERIFY]`); local runs used Python 3.11.9, scikit-learn 1.5.1 and PyTorch 2.15.0 (CPU).
-3. Write the Introduction and complete the systematic literature review; make no novelty claim until then.
+3. Complete a systematic literature review; make no novelty claim until then.
 4. Consider one shared event definition and re-score both datasets.
-5. Add figures: score percentile before events, sensitivity against false alarms per hour, and the risk-target comparison.
+5. Consider a figure of the pre-event score percentile.
 6. Decide whether to test the risk target on the Kaggle lower-back data (needs its subject lists).

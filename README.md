@@ -6,6 +6,17 @@ NeuroStride asks one question about Parkinson's disease: *can a wearable motion 
 
 The honest answer so far: **not at 1-3 seconds ahead, and not at a usable false-alarm rate.** The project's main contribution is the strict way of testing this, and a transparent record of what failed.
 
+## Demo
+![Replay of a recorded participant](demo/neurostride_replay.gif)
+
+A replay of **recorded** data, not a live device. The participant has the median score (not the best): of 40 freezes, 4 were warned of in advance, with 3 false alarms. Gaps in the score line are stretches with no prediction window (during and just after freezes). Details: [demo/README.md](demo/README.md).
+
+## Figures
+![Attempted improvements](paper/figures/fig1_attempts.png)
+![Freezes warned of against false alarms](paper/figures/fig2_events.png)
+![Risk-period target](paper/figures/fig3_risk.png)
+![Abstention](paper/figures/fig4_abstention.png)
+
 ## Results at a glance
 | Question | Answer |
 |---|---|
@@ -35,18 +46,19 @@ The honest answer so far: **not at 1-3 seconds ahead, and not at a usable false-
 3. **Reliability and sensors.** Calibration and abstention, task identity, a sensor-quality gate with injected faults, cross-dataset transfer (`*_20261214`).
 4. **Tries to improve.** Richer frequency/jerk/freeze-index features; movement-conditioned alarms; 1-D ConvNeXt from scratch and after Kaggle pretraining; 15 s look-back plus movement and turning context.
 5. **New target.** "Freeze within 10, 20 or 30 s" as a risk period, then stricter confirmation checks.
-6. **Literature check** (quick, not systematic) and the paper draft.
+6. **Literature search** (web and Europe PMC, not systematic) and the paper draft, figures and demo.
 
 ## What worked and what did not
 - **Worked:** the strict testing method; it changed the conclusion that window-level numbers suggest. Movement control and abstention analysis exposed real weaknesses. The risk-period idea is a lead worth a larger test.
 - **Did not work:** every attempt to build a better predictor. Six different approaches agree, which suggests the limit is in what these sensors show before a freeze (not proven: the datasets are small).
-- **Not done:** the planned test of the risk target on the Kaggle data (needs its subject lists), a systematic literature review, the Introduction, figures, GPU-server deep models on FoG-STAR.
+- **Not done:** the planned test of the risk target on the Kaggle data (needs its subject lists), a systematic literature review, GPU-server deep models on FoG-STAR.
 
 ## Is it novel or better than other work?
-**Not established.** Results here are not comparable with published numbers (different task, negative class, validation and metrics). A quick search of four read papers found none reporting false alarms per hour for prediction, but eight searches by one reviewer do not support a claim of being first. See `reports/literature_review_20261218.md`. Calling this "better than the rest" would be unsupported.
+**Not established.** Results here are not comparable with published numbers (different task, negative class, validation and metrics). A database search found a 2026 preprint that already reports event-level false-alarm rates on Daphnet and FoG-STAR, so that part is not new. The search was one database and one reviewer. See `reports/literature_search_20261218.md`. Calling this "better than the rest" would be unsupported.
 
 ## Repository map
 - `paper/methods_and_results_draft.md`: full draft (abstract, related work, methods, results, discussion, limitations, to-do).
+- `demo/`: replay animation. `paper/figures/`: figures (`scripts/make_figures_demo.py`).
 - `reports/`: one report per experiment, with CSV outputs. `PROJECT_STATUS.md`: running log.
 - `scripts/`: one timestamped script per experiment (success rules in each docstring).
 - Not included: raw data, trained weights, personal files.

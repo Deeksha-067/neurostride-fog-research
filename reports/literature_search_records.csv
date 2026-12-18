@@ -1,0 +1,120 @@
+key,year,title,journal,queries
+10.1016/j.jneumeth.2007.08.023,2008,Ambulatory monitoring of freezing of gait in Parkinson's disease.,Journal of neuroscience methods,uncertainty
+10.1002/mds.21667,2008,Quality of life in Parkinson's disease: the relative importance of the symptoms.,Movement disorders : official journal of the Movement Disorder Society,prediction
+10.1111/j.1468-1331.2009.02641.x,2009,Anticipatory postural adjustments prior to step initiation are hypometric in untreated Parkinson's disease: an accelerometer-based approach.,European journal of neurology,prediction
+10.1016/j.artmed.2012.03.003,2012,An automated methodology for levodopa-induced dyskinesia: assessment based on gyroscope and accelerometer signals.,Artificial intelligence in medicine,prediction
+10.1136/jnnp-2011-301590,2012,Ten year survival and outcomes in a prospective cohort of new onset Chinese Parkinson's disease patients.,"Journal of neurology, neurosurgery, and psychiatry",prediction
+10.1002/mds.25684,2013,Objective biomarkers of balance and gait for Parkinson's disease using body-worn sensors.,Movement disorders : official journal of the Movement Disorder Society,prediction
+10.1016/j.neuroscience.2014.05.022,2014,A closer look at mechanisms underlying perceptual differences in Parkinson's freezers and non-freezers.,Neuroscience,prediction
+10.3390/s140406819,2014,Detection of freezing of gait in Parkinson disease: preliminary results.,"Sensors (Basel, Switzerland)",prediction
+10.1109/tnsre.2014.2381254,2015,Analysis and Prediction of the Freezing of Gait Using EEG Brain Dynamics.,IEEE transactions on neural systems and rehabilitation engineering : a publication of the IEEE Engineering in Medicine and Biology Society,prediction
+10.3233/jpd-150655,2015,Audiovisual Processing is Abnormal in Parkinson's Disease and Correlates with Freezing of Gait and Disease Duration.,Journal of Parkinson's disease,prediction
+10.1007/s00415-015-7759-7,2015,Disentangling perceptual judgment and online feedback deficits in Parkinson's freezing of gait.,Journal of neurology,prediction
+10.1016/j.wneu.2015.03.024,2015,Motion Sensors to Assess and Monitor Medical and Surgical Management of Parkinson Disease.,World neurosurgery,prediction
+10.1109/jbhi.2015.2465134,2015,Prediction of Freezing of Gait in Parkinson's From Physiological Wearables: An Exploratory Study.,IEEE journal of biomedical and health informatics,prediction
+10.3389/fnhum.2016.00649,2016,A Neurocomputational Model of the Effect of Cognitive Load on Freezing of Gait in Parkinson's Disease.,Frontiers in human neuroscience,prediction
+10.1109/embc.2016.7592119,2016,Identifying montages that best detect the electroencephalogram power spectrum alteration during freezing of gait in Parkinson's disease patients.,Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference,prediction
+10.1016/j.parkreldis.2016.04.029,2016,Progression of postural control and gait deficits in Parkinson's disease and freezing of gait: A longitudinal study.,Parkinsonism & related disorders,prediction
+10.1097/md.0000000000005934,2017,A training approach to improve stepping automaticity while dual-tasking in Parkinson's disease: A prospective pilot study.,Medicine,prediction
+10.1109/embc.2017.8037845,2017,A wearable ultrasonic sensor network for analysis of bilateral gait symmetry.,Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference,uncertainty
+10.1016/j.apmr.2017.01.009,2017,Effect of Cue Timing and Modality on Gait Initiation in Parkinson Disease With Freezing of Gait.,Archives of physical medicine and rehabilitation,prediction
+10.1016/j.neulet.2016.11.015,2017,Hypometric anticipatory postural adjustments in dystonia are not affected by deep brain stimulation of globus pallidus internus.,Neuroscience letters,prediction
+10.3389/fneur.2017.00394,2017,Identification of Characteristic Motor Patterns Preceding Freezing of Gait in Parkinson's Disease Using Wearable Sensors.,Frontiers in neurology,prediction
+10.3389/fneur.2017.00361,2017,Investigation of Anticipatory Postural Adjustments during One-Leg Stance Using Inertial Sensors: Evidence from Subjects with Parkinsonism.,Frontiers in neurology,prediction
+10.3389/fneur.2017.00406,2017,l-DOPA and Freezing of Gait in Parkinson's Disease: Objective Assessment through a Wearable Wireless System.,Frontiers in neurology,prediction
+10.3390/s18103287,2018,A Validation Study of Freezing of Gait (FoG) Detection and Machine-Learning-Based FoG Prediction Using Estimated Gait Characteristics with a Wearable Accelerometer.,"Sensors (Basel, Switzerland)",prediction
+10.3389/fnagi.2018.00036,2018,Are Hypometric Anticipatory Postural Adjustments Contributing to Freezing of Gait in Parkinson's Disease?,Frontiers in aging neuroscience,prediction
+10.1002/mds.27312,2018,Gait initiation is influenced by emotion processing in Parkinson's disease patients with freezing.,Movement disorders : official journal of the Movement Disorder Society,prediction
+10.1109/tbme.2017.2785625,2018,"Modeling, Detecting, and Tracking Freezing of Gait in Parkinson Disease Using Inertial Sensors.",IEEE transactions on bio-medical engineering,false_alarms
+10.1016/j.parkreldis.2019.06.023,2019,Anticipatory postural adjustments are modulated by substantia nigra stimulation in people with Parkinson's disease and freezing of gait.,Parkinsonism & related disorders,prediction
+10.3390/s19102416,2019,Kin-FOG: Automatic Simulated Freezing of Gait (FOG) Assessment System for Parkinson's Disease.,"Sensors (Basel, Switzerland)",prediction
+10.1016/j.parkreldis.2019.09.023,2019,Objective impairment of tandem gait in Parkinson's disease patients increases with disease severity.,Parkinsonism & related disorders,prediction
+10.1109/tnsre.2019.2910165,2019,Prediction of Freezing of Gait in Parkinson's Disease Using Statistical Inference and Lower-Limb Acceleration Data.,IEEE transactions on neural systems and rehabilitation engineering : a publication of the IEEE Engineering in Medicine and Biology Society,prediction
+10.1109/tnsre.2019.2933626,2019,Prediction of Gait Freezing in Parkinsonian Patients: A Binary Classification Augmented With Time Series Prediction.,IEEE transactions on neural systems and rehabilitation engineering : a publication of the IEEE Engineering in Medicine and Biology Society,prediction
+10.3390/s19183898,2019,Towards Real-Time Prediction of Freezing of Gait in Patients With Parkinson's Disease: Addressing the Class Imbalance Problem.,"Sensors (Basel, Switzerland)",prediction
+10.1080/14737175.2019.1656067,2019,Treatment options for postural instability and gait difficulties in Parkinson's disease.,Expert review of neurotherapeutics,prediction
+10.3390/s19235141,2019,Wearable-Sensor-based Detection and Prediction of Freezing of Gait in Parkinson's Disease: A Review.,"Sensors (Basel, Switzerland)",prediction
+10.1016/j.parkreldis.2020.09.029,2020,Action observation improves sit-to-walk in patients with Parkinson's disease and freezing of gait. Biomechanical analysis of performance.,Parkinsonism & related disorders,prediction
+10.1016/j.neubiorev.2020.06.026,2020,Behavioural manifestations and associated non-motor features of freezing of gait: A narrative review and theoretical framework.,Neuroscience and biobehavioral reviews,prediction
+10.3389/fmedt.2020.581264,2020,Data-Driven Prediction of Freezing of Gait Events From Stepping Data.,Frontiers in medical technology,prediction
+10.1109/embc44109.2020.9175288,2020,Freezing of gait detection in Parkinson's disease via multimodal analysis of EEG and accelerometer signals.,Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference,prediction
+10.1186/s40035-020-00191-5,2020,"Freezing of gait in Parkinson's disease: pathophysiology, risk factors and treatments.",Translational neurodegeneration,prediction
+10.1016/j.neuroscience.2020.06.036,2020,Lateralized Connectivity between Globus Pallidus and Motor Cortex is Associated with Freezing of Gait in Parkinson's Disease.,Neuroscience,prediction
+10.1109/tnsre.2020.2969649,2020,Prediction of Freezing of Gait in Patients With Parkinson's Disease by Identifying Impaired Gait Patterns.,IEEE transactions on neural systems and rehabilitation engineering : a publication of the IEEE Engineering in Medicine and Biology Society,prediction
+10.1016/j.gaitpost.2020.06.001,2020,The effect of tactile feedback on gait initiation in people with Parkinson's disease: A pilot study.,Gait & posture,prediction
+10.1109/jbhi.2019.2952618,2020,Toward a Wearable System for Predicting Freezing of Gait in People Affected by Parkinson's Disease.,IEEE journal of biomedical and health informatics,prediction
+10.20944/preprints202108.0347.v1,2021,A Comparative Study of Time Frequency Representation Techniques for Freeze of Gait Detection and Prediction,PPR,prediction
+10.3390/s21196446,2021,A Comparative Study of Time Frequency Representation Techniques for Freeze of Gait Detection and Prediction.,"Sensors (Basel, Switzerland)",prediction
+10.3389/fneur.2021.758481,2021,Clinical Efficacy and Dosing of Vibrotactile Coordinated Reset Stimulation in Motor and Non-motor Symptoms of Parkinson's Disease: A Study Protocol.,Frontiers in neurology,uncertainty
+10.1002/hbm.25211,2021,Cortical thickness as predictor of response to exercise in people with Parkinson's disease.,Human brain mapping,prediction
+10.3390/s21062246,2021,Early Detection of Freezing of Gait during Walking Using Inertial Measurement Unit and Plantar Pressure Distribution Data.,"Sensors (Basel, Switzerland)",prediction
+10.20944/preprints202103.0236.v1,2021,Gait Parameters Measured From Wearable Sensors Reliably Detect Freezing of Gait in a Stepping in Place Task,PPR,prediction
+10.3390/s21082661,2021,Gait Parameters Measured from Wearable Sensors Reliably Detect Freezing of Gait in a Stepping in Place Task.,"Sensors (Basel, Switzerland)",prediction
+10.1371/journal.pone.0258544,2021,Grouping successive freezing of gait episodes has neutral to detrimental effect on freeze detection and prediction in Parkinson's disease.,PloS one,false_alarms;prediction
+10.3389/fneur.2021.628388,2021,Holocue: A Wearable Holographic Cueing Application for Alleviating Freezing of Gait in Parkinson's Disease.,Frontiers in neurology,prediction
+10.1186/s12984-021-00958-5,2021,Prediction and detection of freezing of gait in Parkinson's disease from plantar pressure data using long short-term memory neural-networks.,Journal of neuroengineering and rehabilitation,prediction
+10.3390/s21020614,2021,Prediction of Freezing of Gait in Parkinson's Disease Using Wearables and Machine Learning.,"Sensors (Basel, Switzerland)",prediction
+10.1016/j.conctc.2021.100817,2021,"Protocol for the DeFOG trial: A randomized controlled trial on the effects of smartphone-based, on-demand cueing for freezing of gait in Parkinson's disease.",Contemporary clinical trials communications,prediction
+10.3389/fneur.2021.720516,2021,Real-Time Detection of Freezing Motions in Parkinson's Patients for Adaptive Gait Phase Synchronous Cueing.,Frontiers in neurology,prediction
+10.3389/fnagi.2022.904895,2022,Accuracy of Step Count Estimations in Parkinson's Disease Can Be Predicted Using Ambulatory Monitoring.,Frontiers in aging neuroscience,prediction
+10.1016/j.humov.2022.102970,2022,Does visual cueing improve gait initiation in people with Parkinson's disease?,Human movement science,prediction
+10.1016/j.clinph.2021.11.077,2022,Dorsal visual stream is preferentially engaged during externally guided action selection in Parkinson Disease.,Clinical neurophysiology : official journal of the International Federation of Clinical Neurophysiology,prediction
+10.1109/embc48229.2022.9872013,2022,Fall Prediction in People with Parkinson's Disease.,Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference,prediction
+10.1038/s41531-022-00426-4,2022,MRI biomarkers of freezing of gait development in Parkinson's disease.,NPJ Parkinson's disease,prediction
+10.3390/s22020412,2022,Predicting Axial Impairment in Parkinson's Disease through a Single Inertial Sensor.,"Sensors (Basel, Switzerland)",prediction
+10.3389/fneur.2022.831063,2022,Prediction of Freezing of Gait in Parkinson's Disease Using Unilateral and Bilateral Plantar-Pressure Data.,Frontiers in neurology,prediction
+10.3233/jpd-202403,2022,Relationship Between Brain Volumes and Objective Balance and Gait Measures in Parkinson's Disease.,Journal of Parkinson's disease,prediction
+10.1007/s40520-022-02238-1,2022,The prevention of falls in patients with Parkinson's disease with in-home monitoring using a wearable system: a pilot study protocol.,Aging clinical and experimental research,prediction
+10.1109/jbhi.2021.3103071,2022,Towards Real-Time Prediction of Freezing of Gait in Patients With Parkinson's Disease: A Novel Deep One-Class Classifier.,IEEE journal of biomedical and health informatics,prediction
+10.1109/tnsre.2022.3231883,2023,Bilateral Leg Stepping Coherence as a Predictor of Freezing of Gait in Patients With Parkinson's Disease Walking With Wearable Sensors.,IEEE transactions on neural systems and rehabilitation engineering : a publication of the IEEE Engineering in Medicine and Biology Society,prediction
+10.1093/brain/awad134,2023,Cholinergic system correlates of postural control changes in Parkinson's disease freezers.,Brain : a journal of neurology,prediction
+10.1109/tbcas.2023.3281596,2023,Flexible Gel-Free Multi-Modal Wireless Sensors With Edge Deep Learning for Detecting and Alerting Freezing of Gait Symptom.,IEEE transactions on biomedical circuits and systems,uncertainty
+10.3233/jpd-230063,2023,Freezing of Gait in Parkinson's Disease: Implications for Dual-Task Walking.,Journal of Parkinson's disease,prediction
+10.1016/j.artmed.2022.102459,2023,Real-time detection of freezing of gait in Parkinson's disease using multi-head convolutional neural networks and a single inertial sensor.,Artificial intelligence in medicine,prediction
+10.3389/fnagi.2023.1119956,2023,Recent trends in wearable device used to detect freezing of gait and falls in people with Parkinson's disease: A systematic review.,Frontiers in aging neuroscience,prediction
+10.1016/j.clinph.2022.12.005,2023,Startle-induced rapid release of a gait initiation sequence in Parkinson's disease with freezing of gait.,Clinical neurophysiology : official journal of the International Federation of Clinical Neurophysiology,prediction
+10.1016/j.mex.2023.102106,2023,Techniques for the detection and management of freezing of gait in Parkinson's disease - A systematic review and future perspectives.,MethodsX,prediction
+10.1088/2057-1976/ad5e83,2024,A method for the synchronization of inertial sensor signals and local field potentials from deep brain stimulation systems.,Biomedical physics & engineering express,prediction
+10.1016/j.cmpb.2024.108254,2024,AiCarePWP: Deep learning-based novel research for Freezing of Gait forecasting in Parkinson.,Computer methods and programs in biomedicine,prediction
+10.1589/jpts.36.667,2024,Association between freezing of gait and anticipatory postural adjustments in Parkinson's disease.,Journal of physical therapy science,prediction
+10.3389/fnhum.2024.1495272,2024,Beta-gamma phase-amplitude coupling of scalp electroencephalography during walking preparation in Parkinson's disease differs depending on the freezing of gait.,Frontiers in human neuroscience,prediction
+10.1007/s10072-023-07147-3,2024,Correction to: Detection and prediction of freezing of gait with wearable sensors in Parkinson's disease.,Neurological sciences : official journal of the Italian Neurological Society and of the Italian Society of Clinical Neurophysiology,prediction
+10.1007/s10072-023-07017-y,2024,Detection and prediction of freezing of gait with wearable sensors in Parkinson's disease.,Neurological sciences : official journal of the Italian Neurological Society and of the Italian Society of Clinical Neurophysiology,prediction
+10.1093/braincomms/fcae286,2024,Dynamic balance and gait impairments in Parkinson's disease: novel cholinergic patterns.,Brain communications,prediction
+10.3390/s24123959,2024,Insights into Parkinson's Disease-Related Freezing of Gait Detection and Prediction Approaches: A Meta Analysis.,"Sensors (Basel, Switzerland)",prediction
+10.3389/fmed.2024.1418684,2024,Intelligent diagnosis system based on artificial intelligence models for predicting freezing of gait in Parkinson's disease.,Frontiers in medicine,prediction
+10.3389/fneur.2024.1508800,2024,Is the freezing index a valid outcome to assess freezing of gait during turning in Parkinson's disease?,Frontiers in neurology,prediction
+10.3389/fnagi.2024.1431280,2024,Machine learning model comparison for freezing of gait prediction in advanced Parkinson's disease.,Frontiers in aging neuroscience,prediction
+10.22541/au.173254915.59934298/v1,2024,Multimodal Sensor Fusion Deep Learning Model for Early Prediction of Freezing of Gait in Parkinson's Disease,PPR,prediction
+10.1016/j.parkreldis.2024.106949,2024,Predicting slight freezing of gait in Parkinson's disease with anticipatory postural adjustments and limits of stability.,Parkinsonism & related disorders,prediction
+10.1016/j.artmed.2024.102932,2024,Prediction of Freezing of Gait in Parkinson's disease based on multi-channel time-series neural network.,Artificial intelligence in medicine,prediction
+10.3390/s25010124,2024,Refinement of an Algorithm to Detect and Predict Freezing of Gait in Parkinson Disease Using Wearable Sensors.,"Sensors (Basel, Switzerland)",prediction
+10.1371/journal.pone.0300465,2024,Towards a better understanding of anticipatory postural adjustments in people with Parkinson's disease.,PloS one,prediction
+10.3390/s24237853,2024,Wearable Surface Electromyography System to Predict Freeze of Gait in Parkinson's Disease Patients.,"Sensors (Basel, Switzerland)",prediction
+10.1101/2025.10.02.679952,2025,A model of rhythm production and rhythmic auditory stimulation in healthy and Parkinsonian basal ganglia,PPR,prediction
+10.1109/jbhi.2024.3522664,2025,Addressing Multiple Challenges in Early Gait Freezing Prediction for Parkinson's Disease: A Practical Deep Learning Approach.,IEEE journal of biomedical and health informatics,prediction
+10.1002/brb3.70206,2025,Deep Learning-Based Prediction of Freezing of Gait in Parkinson's Disease With the Ensemble Channel Selection Approach.,Brain and behavior,prediction
+10.2196/58612,2025,Detecting Freezing of Gait in Parkinson Disease Using Multiple Wearable Sensors Sets During Various Walking Tasks Relative to Medication Conditions (DetectFoG): Protocol for a Prospective Cohort Study.,JMIR research protocols,prediction
+10.1002/ana.27099,2025,Directional Subthalamic Deep Brain Stimulation Better Improves Gait and Balance Disorders in Parkinson's Disease Patients: A Randomized Controlled Study.,Annals of neurology,prediction
+10.1109/tnsre.2025.3618400,2025,"Efficiently Identifying Non-FoG, Pre-FoG, Pre-FoG Transition, and FoG in Parkinson's Disease Patients Using Window Acceleration and Spline Function Features.",IEEE transactions on neural systems and rehabilitation engineering : a publication of the IEEE Engineering in Medicine and Biology Society,prediction
+10.1109/embc58623.2025.11251639,2025,Freezing of Gait Detection and Prediction Based on a Dilated Temporal Encoder Approach.,Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference,prediction
+10.1177/1877718x241302766,2025,"Freezing of gait detection: The effect of sensor type, position, activities, datasets, and machine learning model.",Journal of Parkinson's disease,false_alarms
+10.1007/s00415-025-13034-y,2025,"Motor, affective, cognitive, and perceptual symptom changes over time in individuals with Parkinson's disease who develop freezing of gait.",Journal of neurology,prediction
+10.1007/s00415-025-13436-y,2025,Sensory integration deficits in Parkinson's disease with freezing of gait: cortical network dynamics and paradoxical dopaminergic modulation.,Journal of neurology,prediction
+10.1177/1877718x241301065,2025,Technology for measuring freezing of gait: Current state of the art and recommendations.,Journal of Parkinson's disease,prediction
+10.1109/tnsre.2026.3664483,2026,"A Wearable ""Lab-in-Shoe"" Gait Analysis System for Routine Clinical Assessment of People With Parkinson's Disease.",IEEE transactions on neural systems and rehabilitation engineering : a publication of the IEEE Engineering in Medicine and Biology Society,prediction
+10.64898/2026.06.30.26356907,2026,A Wearable Plantar Pressure System for Early Warning of Freezing of Gait Based on Time-Frequency and State-Space Modeling,PPR,prediction
+10.3390/bioengineering13111289,2026,An IoT-Based Healthcare Monitoring and Surveillance Framework for People with Special Needs.,"Bioengineering (Basel, Switzerland)",false_alarms;uncertainty
+10.1016/j.gaitpost.2026.110171,2026,"Biomechanical characteristics before, during, and after freezing of gait episodes in individuals with Parkinson's disease.",Gait & posture,prediction
+10.2196/85914,2026,"Effects of Wearable Devices on Parkinson Disease: Systematic Review and Meta-Analysis of Randomized Controlled Trials Within the International Classification of Functioning, Disability, and Health Framework.",Journal of medical Internet research,prediction
+10.21203/rs.3.rs-9897696/v1,2026,Feel the Rhythm: a co-constructed conceptual model of freezing of gait based on the lived experience of people with Parkinson’s,PPR,prediction;uncertainty
+10.22541/au.176796918.82151521/v1,2026,Pharmacologically modulating the noradrenergic arousal system to reduce freezing of gait in Parkinson’s disease: study protocol of the international AnTi-FREEZE study,PPR,prediction
+10.1111/ejn.70780,2026,RIME: An Open-Source Framework for Annotating Freezing of Gait to Bridge Clinical and Computational Research.,The European journal of neuroscience,prediction
+10.21203/rs.3.rs-10686792/v1,2026,Readout-Aware Qutrit Feature Geometry: A Cross-Cohort Falsification Study,PPR,false_alarms;prediction
+10.1038/s41531-026-01506-5,2026,State-dependent reconfiguration failure of the basal forebrain-cortical gradient in Parkinson's disease with freezing of gait.,NPJ Parkinson's disease,prediction
+10.1007/s10072-026-09520-4,2026,Task-state prefrontal cortex activation differences between executive dysfunction and perceptual dysfunction phenotypes of freezing of gait in Parkinson's disease during the medication ON state: a retrospective fNIRS study.,Neurological sciences : official journal of the Italian Neurological Society and of the Italian Society of Clinical Neurophysiology,prediction
+10.1186/s12906-026-05254-0,2026,The efficacy and safety of high-frequency SMA-rTMS on freezing of gait in patients with Parkinson's disease: a study protocol for a randomized controlled trial.,BMC complementary medicine and therapies,prediction
+10.1111/ejn.70721,2026,"Time to Move Upstream? A Framework for Expanding the Focus of Freezing of Gait to Prodromal, Subclinical, and Pre-FOG Stages.",The European journal of neuroscience,prediction
+10.20944/preprints202605.0790.v1,2026,Walking as a Window to the Brain: Redefining Gait in Neurology,PPR,prediction
+10.3390/medsci14030338,2026,Walking as a Window to the Brain: Redefining Gait in Neurology.,"Medical sciences (Basel, Switzerland)",prediction
+10.20944/preprints202609.1245.v1,2026,WaveFoG: Wavelet Gated Transformer for Parkinson’s Freezing of Gait Detection Using Wearable Accelerometer Signals,PPR,prediction
