@@ -23,7 +23,7 @@ Most published work reports **detection** (spotting a freeze already under way) 
 5. **Reliability.** Calibration looked fine overall (error below 0.02) only because negatives are so common. "Abstain when unsure" lowered error by discarding 37-63% of the pre-freeze windows.
 6. **Sensor faults.** A rule-based gate flagged every injected dropout, flatline and noise fault but also about a quarter of clean windows, and helped only for flatline and noise.
 7. **Transfer.** Training on one dataset and testing on the other lost most or all of the signal.
-8. **Attempts to be better,** each with its success rule fixed before running:
+8. **Attempts to be better.** The feature, look-back and network comparisons had their success rule fixed before running; the alarm rescaling and sensor gate were exploratory:
    - richer frequency/jerk/freeze-index features: no gain;
    - movement-normalised alarms: no gain;
    - 1-D ConvNeXt, with and without Kaggle pretraining (laptop CPU, one seed, one sensor): worse than the original models; pretraining helped in 1 of 12 cells, uncorrected;
@@ -34,7 +34,7 @@ Most published work reports **detection** (spotting a freeze already under way) 
 
 ## 5. What worked and what failed
 **Worked:** the strict evaluation changed the conclusion; the movement control and abstention analysis exposed real weaknesses; the risk-period idea gave a consistent but unconfirmed direction; every step is documented and reproducible.
-**Failed:** every attempt at a better model. The failures are informative: six different methods agree, which points to limited information in these sensors at 1-3 s, though the datasets are small.
+**Failed:** every attempt at a better model. The failures are informative: the four model changes agree, which points to limited information in these sensors at 1-3 s, though the datasets are small.
 **Unfinished:** testing the risk target on the Kaggle data (blocked on subject lists), systematic literature review, deep models on FoG-STAR.
 
 ## 6. Is it novel, and is it better than others?

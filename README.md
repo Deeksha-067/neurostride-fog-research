@@ -1,73 +1,93 @@
-# NeuroStride: anticipating freezing of gait, tested strictly
+<p align="center"><a href="assets/graphical_abstract.png"><img src="assets/graphical_abstract.png" alt="Graphical abstract: predicting Parkinson's gait freezing 1 to 3 seconds ahead from wearable sensors, tested on unseen people in two datasets; reliable warning was not achieved" width="100%"></a></p>
 
-**Status: research in progress (draft paper, 2026-12-18). This is an evaluation study, not a product and not a clinical tool. No clinical effectiveness is claimed and there is no deployable app.**
+> **Research in progress.** An evaluation study, not a product or a clinical tool. No clinical effectiveness is claimed.
 
-NeuroStride asks one question about Parkinson's disease: *can a wearable motion sensor warn that a "freezing of gait" (the sudden, involuntary stop of walking) is about to start, in a person the model has never seen, without raising too many false alarms?*
+**Freezing of gait** is when a person with Parkinson's suddenly cannot step forward. A warning a few seconds early could trigger a cue (a beat, a buzz) to help. NeuroStride asks: *can a wearable give that warning, for someone it has never seen, without constant false alarms?*
 
-The honest answer so far: **not at 1-3 seconds ahead, and not at a usable false-alarm rate.** The project's main contribution is the strict way of testing this, and a transparent record of what failed.
+**Short answer: not yet.** At 1 to 3 seconds ahead, no model we tested did it at a usable false-alarm rate.
 
-## Demo
+[What is new](#-what-is-distinctive) · [Demo](#-demo) · [Results](#-results) · [Method](#-how-it-was-tested) · [Full explanation](PROJECT_EXPLAINED.md) · [Paper draft](paper/methods_and_results_draft.md)
+
+## ✨ What is distinctive
+
+This project does not offer a better predictor. It offers a **harder, more honest test** of one:
+
+| | What we do | What it revealed |
+|---|---|---|
+| 🏃 **Movement-matched control** | Compare the pre-freeze score only with stretches of similar movement | Part of the apparent "warning signal" was just movement |
+| 🙅 **Abstention audit** | Check *which* windows are lost when the model says "not sure" | It loses many of the windows that matter most |
+| 🔒 **Pre-set confirmation** | Write the pass rule before testing the one promising result | The 10-30 s risk signal did **not** pass |
+| 📂 **Failures kept** | Report what did not work | Four model upgrades did not beat the original models; alarm rescaling and a sensor-quality gate did not clearly help |
+
+**How new is this?** In our limited search we did not see the first three done for freezing of gait, but that is not proof nobody has. Counting false alarms per freeze episode is **not** new: a [2026 preprint](https://doi.org/10.21203/rs.3.rs-10686792/v1) already reports it on the same two datasets. Details: [database search](reports/literature_search_20261218.md).
+
+## 🎬 Demo
+
 ![Replay of a recorded participant](demo/neurostride_replay.gif)
 
-A replay of **recorded** data, not a live device. The participant has the median score (not the best): of 40 freezes, 4 were warned of in advance, with 3 false alarms. Gaps in the score line are stretches with no prediction window (during and just after freezes). Details: [demo/README.md](demo/README.md).
+A replay of **recorded** data, not a live device. We show the participant with the median score, not the best one: **40 freezes, 4 warned in advance, 3 false alarms.** Gaps in the score line are times with no prediction (during and just after freezes). [Details](demo/README.md)
 
-## Figures
-![Attempted improvements](paper/figures/fig1_attempts.png)
-![Freezes warned of against false alarms](paper/figures/fig2_events.png)
-![Risk-period target](paper/figures/fig3_risk.png)
-![Abstention](paper/figures/fig4_abstention.png)
+**Freeze detector with a sound cue:** we also tried *detecting* a freeze as it starts. It **did not pass** its pre-set mark: 32% (Daphnet) and 30% (FoG-STAR) of freezes caught within 2 s, against 70% required. It does beat chance and the classic freeze index. [Report](reports/fog_detector_20261225.md) · [replay page](demo/detector_demo.html) (download and open in a browser).
 
-## Results at a glance
+## 📊 Results
+
 | Question | Answer |
 |---|---|
-| Do window-level scores beat chance? | Yes, on both datasets (the usual kind of number that looks good). |
-| Do they turn into usable warnings? | No. At 1 false alarm per hour, no model detected more than 2 of 197 Daphnet events or more than 1 of about 90 FoG-STAR events. |
-| Is some of the signal just "the person is moving"? | Yes. Matching on movement intensity removed part of the score rise. |
-| Did better models help (richer features, longer history, context, 1-D ConvNeXt with pretraining on 900+ Kaggle recordings, movement-normalised alarms, sensor-quality gating)? | No. None beat the original models on the comparison fixed in advance. |
-| Does "abstain when unsure" make it safer? | No. It threw away 37-63% of the windows just before a freeze (random withholding keeps 80%). |
-| Do models transfer between the two datasets? | Poorly (Daphnet AUROC fell to 0.36-0.65 when trained on FoG-STAR). |
-| Is a longer target ("freeze within 10-30 s") easier? | Suggestive on Daphnet only (beats a movement-only baseline), **not confirmed** (Holm-adjusted p = 0.047 / 0.078 / 0.19; 8 participants) and absent on FoG-STAR. |
+| Do window-level scores beat chance? | **Yes**, on both datasets |
+| Do they become usable warnings? | **No.** At a 1 per hour false-alarm target: at most 2 of 197 (Daphnet) and 1 of about 90 (FoG-STAR) freezes |
+| Do bigger or richer models help? | **No.** See Figure 1 |
+| Does "abstain when unsure" help? | **No.** 37-63% of pre-freeze windows are lost (random skipping loses 20%) |
+| Do models transfer between datasets? | **Poorly** (Daphnet AUROC 0.36-0.65 when trained on FoG-STAR) |
+| Is "a freeze within 10-30 s" easier? | **Maybe, unconfirmed.** Daphnet only; corrected p = 0.047 / 0.078 / 0.19 with 8 participants |
 
-## Datasets (never merged)
-- **Daphnet** (UCI, CC BY 4.0): 10 participants, 9 accelerometer channels (ankle, thigh, trunk), 237 freeze bouts.
-- **FoG-STAR** (Zenodo, CC BY 4.0): 22 participants, 7 tasks, 24 channels (ankles, back, wrist; accelerometer and gyroscope), 101 labelled freeze periods.
-- **Kaggle tlvmc** (lower-back sensor, 900+ recordings): used only to pretrain a network. Competition rules allow academic research but forbid redistribution, so **it is not in this repository**.
+![Freezes warned of against false alarms](paper/figures/fig2_events.png)
 
-## How it is tested (the actual contribution)
-1. **Leave-one-subject-out** testing: the person being tested is never seen in training; calibration and alarm thresholds come only from inner cross-validation.
-2. **Event-level scoring under a false-alarm cap** (0.5, 1, 2 per hour), not just per-window accuracy.
-3. **Chance comparison:** the same number of alarms placed at random (Daphnet) or the real alarms circularly shifted in time (FoG-STAR).
-4. **Movement-matched control:** does the score still rise before a freeze when compared only with stretches of similar movement?
-5. **Pre-registered comparisons:** for every improvement attempt, the success rule (per-participant AUPRC, paired bootstrap, corrections for multiple tests) was written into the script before it was run.
+<details>
+<summary><b>More figures</b>: upgrade attempts, risk-period target, abstention</summary>
 
-## What we did, in order
-1. **Benchmark.** Daphnet: 7 models (logistic regression, random forest, XGBoost, histogram gradient boosting, 1D-CNN, LSTM, CNN-LSTM). FoG-STAR: 3 classical models. Horizons 1, 2, 3 s.
-2. **Diagnostics.** Exact threshold search, missed-event analysis, chance test, movement-matched test (reports `*_20261212`).
-3. **Reliability and sensors.** Calibration and abstention, task identity, a sensor-quality gate with injected faults, cross-dataset transfer (`*_20261214`).
-4. **Tries to improve.** Richer frequency/jerk/freeze-index features; movement-conditioned alarms; 1-D ConvNeXt from scratch and after Kaggle pretraining; 15 s look-back plus movement and turning context.
-5. **New target.** "Freeze within 10, 20 or 30 s" as a risk period, then stricter confirmation checks.
-6. **Literature search** (web and Europe PMC, not systematic) and the paper draft, figures and demo.
+**Figure 1. Upgrade attempts against the original models**
+![Attempted improvements](paper/figures/fig1_attempts.png)
 
-## What worked and what did not
-- **Worked:** the strict testing method; it changed the conclusion that window-level numbers suggest. Movement control and abstention analysis exposed real weaknesses. The risk-period idea is a lead worth a larger test.
-- **Did not work:** every attempt to build a better predictor. Six different approaches agree, which suggests the limit is in what these sensors show before a freeze (not proven: the datasets are small).
-- **Not done:** the planned test of the risk target on the Kaggle data (needs its subject lists), a systematic literature review, GPU-server deep models on FoG-STAR.
+**Figure 3. Risk-period target (not confirmed)**
+![Risk-period target](paper/figures/fig3_risk.png)
 
-## Is it novel or better than other work?
-**Not established.** Results here are not comparable with published numbers (different task, negative class, validation and metrics). A database search found a 2026 preprint that already reports event-level false-alarm rates on Daphnet and FoG-STAR, so that part is not new. The search was one database and one reviewer. See `reports/literature_search_20261218.md`. Calling this "better than the rest" would be unsupported.
+**Figure 4. What abstention throws away**
+![Abstention](paper/figures/fig4_abstention.png)
+</details>
 
-## Repository map
-- `paper/methods_and_results_draft.md`: full draft (abstract, related work, methods, results, discussion, limitations, to-do).
-- `demo/`: replay animation. `paper/figures/`: figures (`scripts/make_figures_demo.py`).
-- `reports/`: one report per experiment, with CSV outputs. `PROJECT_STATUS.md`: running log.
-- `scripts/`: one timestamped script per experiment (success rules in each docstring).
-- Not included: raw data, trained weights, personal files.
+## 🧪 How it was tested
 
-## Reproducing
-Python 3.11, scikit-learn 1.5, PyTorch (CPU) for the ConvNeXt. Download Daphnet and FoG-STAR yourself into `data/raw/` (see paper section 3.2), then run the scripts in `scripts/` in the order of the reports. The frozen Daphnet benchmark was produced on a GPU server (not included).
+1. **New person:** the person tested is never used in training.
+2. **Alarm limit:** whole freezes are counted, at 0.5 to 2 false alarms an hour.
+3. **Beat chance:** compared with alarms placed or shifted at random.
+4. **Not just movement:** compared with stretches where the person moved as much.
+5. **Rules first:** pass rules for the four model upgrades and the confirmation checks were written before running them (not for the alarm rescaling or sensor gate).
 
-## Limitations
-Small samples and few events; event definitions differ between datasets; thresholds in secondary analyses swept on test data; several experiments followed earlier looks at the same data; annotation boundaries not independently verified.
+**Data** (the two test sets are never merged):
 
-## Citing and licence
-No licence has been chosen yet and the paper is unpublished; cite the source datasets (Roggen et al. 2010; Bächlin et al. 2010; Borzì et al. 2026).
+| Dataset | People | Sensors | Use |
+|---|---|---|---|
+| [Daphnet](https://archive.ics.uci.edu/dataset/245/daphnet+freezing+of+gait) (CC BY 4.0) | 10 | ankle, thigh, trunk accelerometers | testing |
+| [FoG-STAR](https://zenodo.org/records/17838806) (CC BY 4.0) | 22 | ankles, back, wrist; accelerometer and gyroscope | testing |
+| [Kaggle tlvmc](https://www.kaggle.com/competitions/tlvmc-parkinsons-freezing-gait-prediction) | 900+ recordings | lower back | pretraining only; not redistributed |
+
+**Models:** logistic regression, random forest, gradient boosting, XGBoost, 1D-CNN, LSTM, CNN-LSTM, and a 1-D ConvNeXt (FoG-STAR benchmark: the first three classical models).
+
+## ⚠️ Limitations and open work
+- Small samples and few freeze events; the two datasets define detections differently.
+- Some secondary thresholds were chosen on test data, and later experiments followed earlier looks at the same data.
+- Still to do: a systematic literature review, the Kaggle confirmation test, ethics statements.
+
+## 🗂️ Repository
+
+| Path | Contents |
+|---|---|
+| [`paper/`](paper/methods_and_results_draft.md) | paper draft and figures |
+| [`reports/`](reports) | one report per experiment |
+| [`scripts/`](scripts) | one script per experiment |
+| [`demo/`](demo) | replay animation |
+| [`PROJECT_EXPLAINED.md`](PROJECT_EXPLAINED.md) | the whole project from the beginning |
+
+**Reproduce:** Python 3.11, scikit-learn 1.5, PyTorch. Download Daphnet and FoG-STAR into `data/raw/`, then run the scripts in `scripts/`. The original Daphnet benchmark ran on a GPU server that is not included, so a full reproduction from this repository alone is not possible.
+
+**Citing:** unpublished, no licence chosen yet. Please cite the source datasets (Roggen et al. 2010; Bächlin et al. 2010; Borzì et al. 2026).

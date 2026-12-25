@@ -11,3 +11,11 @@ Details: participant S05, recording S05R01, per-participant AUPRC 0.466 (median 
 Gaps in the score line are stretches with no prediction window (during and just after freezes).
 
 Regenerate: `python scripts/make_figures_demo.py`
+
+## Freeze detector replay with sound cue
+
+Open `detector_demo.html` in a browser (download it first; GitHub shows only the source) and press Play.
+
+**The detector did not pass its own test:** across Daphnet it caught 32% of freezes within 2 s against a required 70% (`reports/fog_detector_20261225.md`). The page replays one recording of the median participant (S08): 14 freezes, 3 caught within 2 s, 2 false alarms. Recorded data, not live, not a medical device.
+
+Regenerate: `python scripts/fog_detector_20261225.py`, then `python scripts/make_detector_demo.py`.
