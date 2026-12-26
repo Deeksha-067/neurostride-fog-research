@@ -191,8 +191,8 @@ text(x + 18, P + 250, "no benefit on FoG-STAR.", 13, RED, "bold")
 
 # ---------------- conclusion
 box(30, 818, 1540, 66, INK, INK)
-text(800, 846, "Conclusion: reliable warning 1–3 s before a freeze was NOT achieved. Four model upgrades did not beat the original models.", 19, "white", "bold", "center")
-text(800, 872, "Contribution: an open, strict evaluation showing that promising window scores do not yet become usable warnings.", 16, "#c9d6ea", ha="center")
+text(800, 846, "Main finding: detecting a freeze as it starts is more promising than predicting it; neither is yet reliable enough for use.", 19, "white", "bold", "center")
+text(800, 872, "Follow-up detector, unseen people: window AUROC 0.91 / 0.87; 32% / 30% of freezes caught within 2 s (freeze index 7% / 6%; target 70%).", 16, "#c9d6ea", ha="center")
 
 (ROOT / "assets").mkdir(exist_ok=True)
 for ext in ("png", "svg", "pdf"):
